@@ -1,8 +1,16 @@
+const normalizeArtistName = (artist) =>
+  artist
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .trim()
+    .replace(/\s+/gu, ' ')
+    .toLocaleLowerCase('el');
+
 const groupAlbumsByArtist = (albums) => {
   const groups = new Map();
 
   albums.forEach((album) => {
-    const key = album.artist.trim().toLocaleLowerCase();
+    const key = normalizeArtistName(album.artist);
     if (!groups.has(key)) {
       groups.set(key, {
         id: album.id,
