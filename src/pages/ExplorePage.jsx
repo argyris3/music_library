@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import blues from '../assets2/blues.jpg';
 import classicRock from '../assets2/classicRock.jpg';
@@ -66,6 +66,7 @@ const genres = [
 const ExplorePage = () => {
   const { albums } = useMusicLibrary();
   const [selectedGenre, setSelectedGenre] = useState(null);
+  const resultsRef = useRef(null);
   const normalizeGenre = (genre) => genre?.toLowerCase().replace(/[\s-]/g, '');
   const selectedAlbums = selectedGenre
     ? albums.filter(
@@ -78,6 +79,15 @@ const ExplorePage = () => {
           selectedGenre.folders?.includes(album.folder),
       )
     : [];
+
+  useEffect(() => {
+    if (!selectedGenre || !window.matchMedia('(max-width: 1023px)').matches) return;
+
+    resultsRef.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [selectedGenre]);
 
   return (
     <div className="mt-10 px-5 pb-64 lg:pb-32">
@@ -105,7 +115,7 @@ const ExplorePage = () => {
       </div>
 
       {selectedGenre && (
-        <section className="mt-10 text-slate-200" aria-live="polite">
+        <section ref={resultsRef} className="mt-10 scroll-mt-4 text-slate-200" aria-live="polite">
           <h1 className="mb-5 text-3xl font-semibold">{selectedGenre.name} albums</h1>
           {selectedAlbums.length > 0 ? (
             <div className="flex flex-wrap gap-5">
