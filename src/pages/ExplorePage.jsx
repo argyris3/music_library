@@ -46,13 +46,14 @@ const genres = [
       'John Abercrombie',
       'Miles Davis',
       'Chick Corea',
+      'Lounge and Jazz'
     ],
   },
-  { name: 'Electronic', image: electronic, artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack'] },
+  { name: 'Electronic', image: electronic, artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack','Lounge and Jazz'] },
   {
     name: 'Εντεχνο',
     image: entexno,
-    artists: ['Thanasis Papakonstantinou', 'Thanos Mikroutsikos', 'Σωκρατης Μαλαμας', 'Βασιλης Παπακωνσταντινου'],
+    artists: ['Thanasis Papakonstantinou', 'Thanos Mikroutsikos', 'Σωκρατης Μαλαμας', 'Βασιλης Παπακωνσταντινου','Αλκινοος Ιωαννιδης'],
   },
   { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone'] },
   {
