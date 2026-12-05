@@ -16,7 +16,7 @@ const genres = [
     image: classicRock,
     artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης','Led Zeppelin','Deep Purple'],
   },
-  { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'AC/DC'] },
+  { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
   {
     name: 'Post Rock',
     image: postRock,
