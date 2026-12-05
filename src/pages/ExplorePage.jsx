@@ -14,7 +14,7 @@ const genres = [
   {
     name: 'Classic Rock',
     image: classicRock,
-    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης'],
+    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης','Led Zeppelin','Deep Purple'],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'AC/DC'] },
   {
@@ -30,7 +30,7 @@ const genres = [
       'Swans',
       'Protomartyr',
       'Joy Division',
-      'If These trees could talk',
+      'If These Trees Could Talk',
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -53,7 +53,11 @@ const genres = [
       'Makaya McCraven',
       'Herbie Hancock',
       'Sons Of Kemet',
-      'Sinsuke Fujieda Group'
+      'Sinsuke Fujieda Group',
+      'Soft Coffee',
+      'Jazz Relax',
+      'Calming Piano',
+      ''
 
     ],
   },
