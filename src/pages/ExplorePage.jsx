@@ -14,7 +14,7 @@ const genres = [
   {
     name: 'Classic Rock',
     image: classicRock,
-    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors'],
+    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης'],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'AC/DC'] },
   {
@@ -30,7 +30,7 @@ const genres = [
       'Swans',
       'Protomartyr',
       'Joy Division',
-      'If these trees could talk',
+      'If These trees could talk',
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -51,6 +51,10 @@ const genres = [
       'Kamasi Washington',
       'Yussef Kamaal',
       'Makaya McCraven',
+      'Herbie Hancock',
+      'Sons Of Kemet',
+      'Sinsuke Fujieda Group'
+
     ],
   },
   {
@@ -67,6 +71,10 @@ const genres = [
       'Σωκρατης Μαλαμας',
       'Βασιλης Παπακωνσταντινου',
       'Αλκινοος Ιωαννιδης',
+      'Μιλτος Πασχαλιδης',
+      'Θανος Μικρουτσικος',
+      'Χρηστος Θηβαιος'
+      
     ],
   },
   { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone'] },
