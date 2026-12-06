@@ -14,7 +14,7 @@ const genres = [
   {
     name: 'Classic Rock',
     image: classicRock,
-    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης','Led Zeppelin','Deep Purple'],
+    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης','Led Zeppelin','Deep Purple','Genesis'],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
   {
@@ -64,7 +64,7 @@ const genres = [
   {
     name: 'Electronic',
     image: electronic,
-    artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack', 'Lounge and Jazz'],
+    artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack','Moby'],
   },
   {
     name: 'Εντεχνο',
@@ -78,7 +78,8 @@ const genres = [
       'Μιλτος Πασχαλιδης',
       'Θανος Μικρουτσικος',
       'Χρηστος Θηβαιος',
-      'Θανασης Παπακωνσταντινου'
+      'Θανασης Παπακωνσταντινου',
+      "Πυξ Λαξ"
       
     ],
   },
