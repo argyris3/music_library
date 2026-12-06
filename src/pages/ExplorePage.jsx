@@ -14,7 +14,20 @@ const genres = [
   {
     name: 'Classic Rock',
     image: classicRock,
-    artists: ['Eloy', 'Dire Straits', 'Jethro Tull', 'Pink Floyd', 'Trypes', 'The Beatles', 'Radiohead', 'The Doors','Τζιμης Πανουσης','Led Zeppelin','Deep Purple','Genesis'],
+    artists: [
+      'Eloy',
+      'Dire Straits',
+      'Jethro Tull',
+      'Pink Floyd',
+      'Trypes',
+      'The Beatles',
+      'Radiohead',
+      'The Doors',
+      'Τζιμης Πανουσης',
+      'Led Zeppelin',
+      'Deep Purple',
+      'Genesis',
+    ],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
   {
@@ -31,6 +44,7 @@ const genres = [
       'Protomartyr',
       'Joy Division',
       'If These Trees Could Talk',
+      'Tortoise',
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -57,14 +71,13 @@ const genres = [
       'Soft Coffee',
       'Jazz Relax',
       'Calming Piano',
-      ''
-
+      '',
     ],
   },
   {
     name: 'Electronic',
     image: electronic,
-    artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack','Moby'],
+    artists: ['Deep Dish', 'Thievery Corporation', 'Massive Attack', 'Moby'],
   },
   {
     name: 'Εντεχνο',
@@ -79,8 +92,8 @@ const genres = [
       'Θανος Μικρουτσικος',
       'Χρηστος Θηβαιος',
       'Θανασης Παπακωνσταντινου',
-      "Πυξ Λαξ"
-      
+      'Πυξ Λαξ',
+      'Φοιβος Δεληβοριας',
     ],
   },
   { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone'] },
