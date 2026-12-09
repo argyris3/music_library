@@ -27,6 +27,7 @@ const genres = [
       'Led Zeppelin',
       'Deep Purple',
       'Genesis',
+      "Rainbow"
     ],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
@@ -45,6 +46,7 @@ const genres = [
       'Joy Division',
       'If These Trees Could Talk',
       'Tortoise',
+      "This Will Destroy you"
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -74,6 +76,8 @@ const genres = [
       'Dave Holland',
       'Art Ensemble Of Chicago',
       'Charles Lloyd',
+      'Kenny Wheeler',
+      'The Kilimanjaro Darkjazz Ensemble'
     ],
   },
   {
