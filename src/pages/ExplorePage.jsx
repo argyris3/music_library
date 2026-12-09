@@ -77,7 +77,8 @@ const genres = [
       'Art Ensemble Of Chicago',
       'Charles Lloyd',
       'Kenny Wheeler',
-      'The Kilimanjaro Darkjazz Ensemble'
+      'The Kilimanjaro Darkjazz Ensemble',
+      'Marc Johnson'
     ],
   },
   {
