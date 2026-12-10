@@ -83,7 +83,8 @@ const genres = [
       'Kenny Wheeler',
       'The Kilimanjaro Darkjazz Ensemble',
       'Marc Johnson',
-      'Thelonious Monk'
+      'Thelonious Monk',
+      'Jack DeJohnette'
     ],
   },
   {
