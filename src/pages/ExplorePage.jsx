@@ -48,7 +48,7 @@ const genres = [
       'Joy Division',
       'If These Trees Could Talk',
       'Tortoise',
-      "This Will Destroy you",
+      "This Will Destroy You",
       'Sigur Ros',
       'Hood'
     ],
