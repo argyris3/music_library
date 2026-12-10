@@ -27,7 +27,9 @@ const genres = [
       'Led Zeppelin',
       'Deep Purple',
       'Genesis',
-      "Rainbow"
+      "Rainbow",
+      'David Bowie',
+      'Rolling Stones'
     ],
   },
   { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
@@ -46,7 +48,9 @@ const genres = [
       'Joy Division',
       'If These Trees Could Talk',
       'Tortoise',
-      "This Will Destroy you"
+      "This Will Destroy you",
+      'Sigur Ros',
+      'Hood'
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -78,7 +82,8 @@ const genres = [
       'Charles Lloyd',
       'Kenny Wheeler',
       'The Kilimanjaro Darkjazz Ensemble',
-      'Marc Johnson'
+      'Marc Johnson',
+      'Thelonious Monk'
     ],
   },
   {
@@ -101,6 +106,7 @@ const genres = [
       'Θανάσης Παπακωνσταντίνου',
       'Πυξ Λαξ',
       'Φοιβος Δεληβοριας',
+      'Δημητρης Ζερβουδακης'
     ],
   },
   { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone', 'Johnny Cash'] },
