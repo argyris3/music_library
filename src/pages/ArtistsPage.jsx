@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Mic, Play } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import NowPlayingIndicator from '../components/NowPlayingIndicator';
@@ -9,12 +9,23 @@ import usePlayer from '../contexts/usePlayer';
 
 const ArtistsPage = ({ playlists, onAddTrackToPlaylist }) => {
   const [playlistTrackPath, setPlaylistTrackPath] = useState(null);
+  const albumsRef = useRef(null);
   const { albums, tracks } = useMusicLibrary();
   const { currentTrack, isPlaying, playAlbum, playTrack } = usePlayer();
   const { artistId } = useParams();
   const artistGroups = groupAlbumsByArtist(albums);
   const selectedArtist = artistGroups.find((group) => group.albums.some((album) => String(album.id) === artistId));
+  const selectedArtistId = selectedArtist?.id;
   const displayedArtists = selectedArtist ? [selectedArtist] : artistGroups;
+
+  useEffect(() => {
+    if (selectedArtistId == null) return;
+
+    albumsRef.current?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [selectedArtistId]);
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
@@ -49,7 +60,7 @@ const ArtistsPage = ({ playlists, onAddTrackToPlaylist }) => {
         <div className="mt-2 w-full min-w-0 px-1 pb-64 sm:px-4 lg:w-[70%] lg:px-10 lg:pb-32">
           <h1 className="mb-2 pl-5 text-3xl font-semibold text-slate-300">{selectedArtist?.artist ?? 'All Artists'}</h1>
           <div className="mx-2 w-full border-b border-mist-400" aria-hidden="true" />
-          <div className="mt-6 flex flex-col gap-8">
+          <div ref={albumsRef} className="mt-6 scroll-mt-4 flex flex-col gap-8">
             {displayedArtists.map((artist) => (
               <section key={artist.id} className="flex flex-col gap-6">
                 {!selectedArtist && <h2 className="text-2xl font-semibold text-slate-300">{artist.artist}</h2>}
