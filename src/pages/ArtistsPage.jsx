@@ -18,8 +18,8 @@ const ArtistsPage = ({ playlists, onAddTrackToPlaylist }) => {
 
   return (
     <div className="flex min-h-full flex-1 flex-col">
-      <div className="mt-3 flex flex-1 px-4">
-        <div className="flex w-[30%] flex-col border-r border-mist-400">
+      <div className="mt-3 flex flex-1 flex-col px-3 sm:px-4 lg:flex-row">
+        <div className="flex w-full flex-col border-b border-mist-400 lg:w-[30%] lg:border-b-0 lg:border-r">
           <div className="flex items-center gap-4 pb-3 pl-5">
             <Mic className="h-6 w-6 text-slate-200" aria-hidden="true" />
             <Link to="/artists" className="text-3xl italic text-slate-300 hover:text-white">
@@ -28,23 +28,25 @@ const ArtistsPage = ({ playlists, onAddTrackToPlaylist }) => {
           </div>
           <div className="mx-2 border-b border-mist-400" aria-hidden="true" />
 
-          <div className="mt-5 flex w-full flex-col gap-3 pb-3 pr-2 text-3xl">
+          <div className="mt-4 grid w-full grid-cols-3 gap-2 pb-3 sm:grid-cols-4 lg:mt-5 lg:flex lg:flex-col lg:gap-3 lg:pr-2">
             {artistGroups.map((item) => (
               <Link
                 key={item.id}
                 to={`/artists/${item.id}`}
                 aria-current={selectedArtist?.id === item.id ? 'page' : undefined}
-                className={`flex w-full min-w-0 items-center gap-3 border-b border-mist-400 px-3 py-2 text-left text-slate-300 hover:bg-slate-800/60 ${
+                className={`flex min-w-0 flex-col items-center gap-2 rounded-xl px-1 py-3 text-center text-slate-300 hover:bg-slate-800/60 lg:w-full lg:flex-row lg:gap-3 lg:rounded-none lg:border-b lg:border-mist-400 lg:px-3 lg:py-2 lg:text-left ${
                   selectedArtist?.id === item.id ? 'bg-slate-800/60' : ''
                 }`}
               >
-                <img src={item.artistCover} alt="" className="h-7 w-7 shrink-0 rounded-full" />
-                <span className="truncate text-md">{item.artist}</span>
+                <img src={item.artistCover} alt="" className="h-16 w-16 shrink-0 rounded-full object-cover lg:h-7 lg:w-7" />
+                <span className="w-full break-words text-sm leading-tight sm:text-base lg:truncate lg:text-md">
+                  {item.artist}
+                </span>
               </Link>
             ))}
           </div>
         </div>
-        <div className="mt-2 w-[70%] px-10 pb-64 lg:pb-32">
+        <div className="mt-2 w-full min-w-0 px-1 pb-64 sm:px-4 lg:w-[70%] lg:px-10 lg:pb-32">
           <h1 className="mb-2 pl-5 text-3xl font-semibold text-slate-300">{selectedArtist?.artist ?? 'All Artists'}</h1>
           <div className="mx-2 w-full border-b border-mist-400" aria-hidden="true" />
           <div className="mt-6 flex flex-col gap-8">
