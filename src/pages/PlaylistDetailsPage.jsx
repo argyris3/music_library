@@ -1,11 +1,11 @@
-import { Play } from 'lucide-react';
+import { Play, Trash2 } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import vinylImage from '../assets2/vinyl.png';
 import NowPlayingIndicator from '../components/NowPlayingIndicator';
 import useMusicLibrary from '../contexts/useMusicLibrary';
 import usePlayer from '../contexts/usePlayer';
 
-const PlaylistDetailsPage = ({ playlists }) => {
+const PlaylistDetailsPage = ({ playlists, onRemoveTrackFromPlaylist }) => {
   const { playlistId } = useParams();
   const { tracks } = useMusicLibrary();
   const { currentTrack, isPlaying, playTrack } = usePlayer();
@@ -65,6 +65,14 @@ const PlaylistDetailsPage = ({ playlists }) => {
                   {track.album} · {track.albumFolder}
                 </p>
               </div>
+              <button
+                type="button"
+                aria-label={`Remove ${track.title} from ${playlist.name}`}
+                onClick={() => onRemoveTrackFromPlaylist(playlist.id, track.path)}
+                className="shrink-0 cursor-pointer rounded p-2 text-slate-400 transition hover:text-rose-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300"
+              >
+                <Trash2 aria-hidden="true" className="h-5 w-5" />
+              </button>
             </li>
           ))}
         </ol>

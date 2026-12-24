@@ -19,9 +19,23 @@ const AlbumsDetails = ({ playlists, onAddTrackToPlaylist }) => {
 
   return (
     <div className="mt-8 flex min-h-full flex-1 flex-col">
-      <section className="flex flex-col items-center gap-8 rounded-3xl bg-gradient-to-br from-black via-sky-950 to-amber-200 p-6 sm:flex-row sm:items-start sm:p-8">
-        <img src={album.cover} className="h-60 w-60 rounded-3xl object-cover" alt={`${album.album} cover`} />
-        <div className="flex min-w-0 flex-col gap-2 text-center sm:text-left">
+      <section className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-3xl bg-slate-950 p-6 sm:flex-row sm:items-start sm:p-8">
+        <img
+          src={album.cover}
+          alt=""
+          aria-hidden="true"
+          className="album-cover-backdrop absolute inset-0 h-full w-full object-cover opacity-45 blur-xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/85 via-sky-950/75 to-amber-950/85"
+        />
+        <img
+          src={album.cover}
+          className="relative z-10 h-60 w-60 rounded-3xl object-cover shadow-2xl"
+          alt={`${album.album} cover`}
+        />
+        <div className="relative z-10 flex min-w-0 flex-col gap-2 text-center sm:text-left">
           <h1 className="text-3xl font-bold text-slate-300">{album.album}</h1>
           <h2 className="text-2xl font-medium text-sky-500">{album.artist}</h2>
           {album.genre && album.year && (

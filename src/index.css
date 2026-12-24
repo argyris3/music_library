@@ -39,6 +39,25 @@ body {
   }
 }
 
+.album-cover-backdrop {
+  animation: album-cover-drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes album-cover-drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .album-cover-backdrop {
+    animation: none;
+  }
+}
+
 .playlist-swiper2 {
   width: min(14rem, 100%);
   aspect-ratio: 1;

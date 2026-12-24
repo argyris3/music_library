@@ -95,6 +95,22 @@ const AppContent = () => {
     );
   };
 
+  const handleRemoveTrackFromPlaylist = (playlistId, trackPath) => {
+    const playlist = playlists.find((item) => item.id === playlistId);
+    if (!playlist) {
+      console.error(`Playlist "${playlistId}" was not found.`);
+      setPlaylistState((current) => ({ ...current, storageError: 'The selected playlist could not be found.' }));
+      return;
+    }
+
+    if (!playlist.tracks.includes(trackPath)) return;
+    savePlaylists(
+      playlists.map((item) =>
+        item.id === playlistId ? { ...item, tracks: item.tracks.filter((path) => path !== trackPath) } : item,
+      ),
+    );
+  };
+
   return (
     <div className="flex h-screen font-display">
       <Sidebar
@@ -162,7 +178,15 @@ const AppContent = () => {
                       <ArtistsPage playlists={playlists} onAddTrackToPlaylist={handleAddTrackToPlaylist} />
                     }
                   />
-                  <Route path="/playlists/:playlistId" element={<PlaylistDetailsPage playlists={playlists} />} />
+                  <Route
+                    path="/playlists/:playlistId"
+                    element={
+                      <PlaylistDetailsPage
+                        playlists={playlists}
+                        onRemoveTrackFromPlaylist={handleRemoveTrackFromPlaylist}
+                      />
+                    }
+                  />
                 </Routes>
               </div>
               <Player isHome={pathname === '/'} />
