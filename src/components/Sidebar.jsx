@@ -41,7 +41,7 @@ const Sidebar = ({ onCreatePlaylist, onDeletePlaylist, playlistStorageError, pla
           </div>
         </div>
       </div>
-      <div className="hidden mt-6 border-t border-slate-500 text-black text-xl lg:block">
+      <div className="mt-6 hidden border-t border-slate-500 text-xl text-black lg:block">
         <div className="px-10 mt-6  ">
           <button
             type="button"
@@ -52,8 +52,6 @@ const Sidebar = ({ onCreatePlaylist, onDeletePlaylist, playlistStorageError, pla
             create playlist
           </button>
         </div>
-      </div>
-      <div className="hidden mt-6 border-t border-slate-500 text-black text-xl lg:block">
         {playlists.map((playlist, index) => (
           <div key={playlist.id || `${playlist.name}-${index}`} className="mt-6 px-10">
             <div className="flex items-center gap-2 rounded-3xl bg-sky-300 px-2 py-2 text-slate-900">
