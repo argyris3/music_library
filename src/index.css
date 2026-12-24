@@ -38,3 +38,8 @@ body {
     animation: none;
   }
 }
+
+.playlist-swiper2 {
+  width: min(14rem, 100%);
+  aspect-ratio: 1;
+}

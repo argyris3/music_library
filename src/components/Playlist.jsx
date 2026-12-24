@@ -6,7 +6,7 @@ const Playlist = ({ playlists }) => {
     <div className="mt-5 w-full min-w-0 overflow-hidden lg:w-[60%]">
       <h1 className="mb-3 px-4 py-4 text-end text-2xl italic text-slate-200">Playlists</h1>
       {playlists.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4 px-4 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 px-4 sm:grid-cols-2">
           {playlists.map((playlist) => (
             <Link
               key={playlist.id}
@@ -16,7 +16,7 @@ const Playlist = ({ playlists }) => {
               <img
                 src={playlist.cover || vinylImage}
                 alt=""
-                className="aspect-square w-full object-cover"
+                className="mx-auto aspect-square w-full max-w-56 object-cover"
               />
               <div className="p-3">
                 <h2 className="truncate font-semibold">{playlist.name}</h2>
