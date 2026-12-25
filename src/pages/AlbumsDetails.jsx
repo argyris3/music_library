@@ -19,17 +19,18 @@ const AlbumsDetails = ({ playlists, onAddTrackToPlaylist }) => {
 
   return (
     <div className="mt-8 flex min-h-full flex-1 flex-col">
-      <section className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-3xl bg-slate-950 p-6 sm:flex-row sm:items-start sm:p-8">
-        <img
-          src={album.cover}
-          alt=""
-          aria-hidden="true"
-          className="album-cover-backdrop absolute inset-0 h-full w-full object-cover opacity-45 blur-xl"
-        />
+      <section className="relative flex flex-col items-center gap-8 rounded-3xl bg-slate-950 p-6 sm:flex-row sm:items-start sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-black/85 via-sky-950/75 to-amber-950/85"
-        />
+          className="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl"
+        >
+          <img
+            src={album.cover}
+            alt=""
+            className="album-cover-backdrop absolute inset-0 h-full w-full object-cover opacity-45 blur-xl"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-sky-950/75 to-amber-950/85" />
+        </div>
         <img
           src={album.cover}
           className="relative z-10 h-60 w-60 rounded-3xl object-cover shadow-2xl"

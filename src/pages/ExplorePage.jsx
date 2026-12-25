@@ -32,7 +32,7 @@ const genres = [
       'Rolling Stones'
     ],
   },
-  { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc'] },
+  { name: 'Hard Rock', image: hardRock, artists: ['Iron Maiden', 'ac/dc','Stratovarius'] },
   {
     name: 'Post Rock',
     image: postRock,
@@ -50,7 +50,15 @@ const genres = [
       'Tortoise',
       "This Will Destroy You",
       'Sigur Ros',
-      'Hood'
+      'Hood',
+      'God is an Astronaut',
+      'Russian Circles',
+      'Talk Talk',
+      'Bark Phychosis',
+      'Neurosis',
+      'Rhododendron'
+
+
     ],
     artistKeywords: ['Godspeed'],
   },
@@ -110,7 +118,7 @@ const genres = [
       'Δημητρης Ζερβουδακης'
     ],
   },
-  { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone', 'Johnny Cash'] },
+  { name: 'Blues', image: blues, artists: ['Billie Holiday', 'Nina Simone', 'Johnny Cash','Woody Guthrie','Ella Fitzgerald'] },
   {
     name: 'Soundtracks',
     image: soundtrack,

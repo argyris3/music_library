@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import NowPlayingIndicator from './NowPlayingIndicator';
 import usePlayer from '../contexts/usePlayer';
+import useMusicLibrary from '../contexts/useMusicLibrary';
+import { Link } from 'react-router-dom';
 
 const formatTime = (time) => {
   if (!Number.isFinite(time)) return '0:00';
@@ -19,6 +21,7 @@ const formatTime = (time) => {
 };
 
 const Player = ({ isHome = false }) => {
+  const { albums } = useMusicLibrary();
   const {
     currentTrack,
     isPlaying,
@@ -102,6 +105,12 @@ const Player = ({ isHome = false }) => {
 
   if (!currentTrack) return null;
 
+  const currentAlbum = albums.find((album) =>
+    currentTrack.albumId != null && album.id != null
+      ? String(currentTrack.albumId) === String(album.id)
+      : currentTrack.albumFolder === album.folder,
+  );
+
   return (
     <section
       aria-label="Music player"
@@ -120,11 +129,25 @@ const Player = ({ isHome = false }) => {
 
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 lg:grid-cols-[1fr_auto_1fr] lg:gap-4">
         <div className="flex min-w-0 items-center gap-2 lg:gap-3">
-          <img
-            src={currentTrack.cover}
-            alt={`${currentTrack.album} album cover`}
-            className="h-8 w-8 shrink-0 rounded-lg object-cover lg:h-10 lg:w-10 lg:rounded-xl"
-          />
+          {currentAlbum ? (
+            <Link
+              to={`/albums-details/${currentAlbum.id}`}
+              aria-label={`View ${currentAlbum.album} album`}
+              className="block h-8 w-8 shrink-0 cursor-pointer rounded-lg transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-300 lg:h-10 lg:w-10 lg:rounded-xl"
+            >
+              <img
+                src={currentTrack.cover}
+                alt=""
+                className="h-full w-full rounded-lg object-cover lg:rounded-xl"
+              />
+            </Link>
+          ) : (
+            <img
+              src={currentTrack.cover}
+              alt={`${currentTrack.album} album cover`}
+              className="h-8 w-8 shrink-0 rounded-lg object-cover lg:h-10 lg:w-10 lg:rounded-xl"
+            />
+          )}
           <div className="min-w-0">
             <div className="flex min-w-0 items-center gap-1">
               {isPlaying && <NowPlayingIndicator />}
